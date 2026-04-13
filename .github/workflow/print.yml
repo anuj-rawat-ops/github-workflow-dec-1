@@ -1,0 +1,34 @@
+name: Node.js CI
+
+# Trigger the pipeline on push or pull request events
+on:
+  push:
+    branches:
+      - main  # You can use any branch you want
+  pull_request:
+    branches:
+      - main
+
+# Define the jobs that will run in the pipeline
+jobs:
+  build:
+    runs-on: ubuntu-latest  # Runs on the latest version of Ubuntu
+
+    steps:
+      # Checkout the code from the repository
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      # Set up Node.js version 14
+      - name: Set up Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: '14'  # You can specify the version you're using
+
+      # Install dependencies
+      - name: Install dependencies
+        run: npm install
+
+      # Run tests
+      - name: Run tests
+        run: npm test
